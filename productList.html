@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petory | 상품 목록</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" class="logo">🐾 Petory</a>
+
+        <div class="search-box">
+    <input type="text" id="searchInput" placeholder="상품을 검색하세요">
+    <button onclick="searchProduct()">⌕</button>
+</div>
+
+        <div class="header-icons">
+            <a href="login.html"> 로그인</a>
+            <a href="cart.html">🛒 장바구니</a>
+        </div>
+    </header>
+
+    <!-- PET SELECT -->
+    <section class="pet-select">
+        <button class="pet-btn active" onclick="selectPet(this)">강아지</button>
+        <button class="pet-btn" onclick="selectPet(this)">고양이</button>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="shop-layout">
+
+       
+<aside class="sidebar">
+    <h3>카테고리</h3>
+
+    <a href="#" class="side-link active"
+       onclick="filterProducts('all', this); return false;">전체</a>
+
+    <a href="#" class="side-link"
+       onclick="filterProducts('food', this); return false;">사료</a>
+
+    <a href="#" class="side-link"
+       onclick="filterProducts('snack', this); return false;">간식</a>
+
+    <a href="#" class="side-link"
+       onclick="filterProducts('toy', this); return false;">장난감</a>
+
+    <a href="#" class="side-link"
+       onclick="filterProducts('hygiene', this); return false;">위생용품</a>
+
+    <a href="#" class="side-link"
+       onclick="filterProducts('clothes', this); return false;">의류/액세서리</a>
+</aside>
+
+
+        <!-- PRODUCT AREA -->
+        <section class="product-area">
+
+            <div class="product-heading">
+                <h2>사료</h2>
+
+                <div class="product-tools">
+                    <select>
+                        <option>인기순</option>
+                        <option>최신순</option>
+                        <option>낮은 가격순</option>
+                        <option>높은 가격순</option>
+                    </select>
+
+                    <button class="grid-button">▦</button>
+                </div>
+            </div>
+
+            
+
+
+<!-- PRODUCTS -->
+<div class="shop-grid">
+
+    <!-- 1 -->
+    <div class="shop-card" data-category="food">
+        <img src="../img/dog1.png" class="shop-img" alt="강아지 사료">
+        <p>프리미엄 강아지 사료</p>
+        <strong>24,900원</strong>
+        <a href="productDetail.html?id=11" class="detail-btn">상세보기</a>
+    </div>
+
+    <!-- 2 -->
+    <div class="shop-card" data-category="snack">
+        <img src="../img/dog2.png" class="shop-img" alt="강아지 간식">
+        <p>닭고기 강아지 간식</p>
+        <strong>6,900원</strong>
+        <a href="productDetail.html?id=12" class="detail-btn">상세보기</a>
+    </div>
+
+    <!-- 3 -->
+    <div class="shop-card" data-category="toy">
+        <img src="../img/dog3.png" class="shop-img" alt="강아지 장난감">
+        <p>귀여운 강아지 장난감</p>
+        <strong>9,900원</strong>
+        <a href="productDetail.html?id=13" class="detail-btn">상세보기</a>
+    </div>
+
+    <!-- 4 -->
+    <div class="shop-card" data-category="clothes">
+        <img src="../img/dog4.png" class="shop-img" alt="강아지 하네스">
+        <p>베이지 강아지 하네스</p>
+        <strong>15,900원</strong>
+        <a href="productDetail.html?id=14" class="detail-btn">상세보기</a>
+    </div>
+
+    <!-- 5 -->
+    <div class="shop-card" data-category="hygiene">
+        <img src="../img/dog5.png" class="shop-img" alt="강아지 방석">
+        <p>포근한 강아지 방석</p>
+        <strong>19,900원</strong>
+        <a href="productDetail.html?id=15" class="detail-btn">상세보기</a>
+    </div>
+
+    <!-- 6 -->
+    <div class="shop-card" data-category="clothes">
+        <img src="../img/dog6.png" class="shop-img" alt="강아지 산책줄">
+        <p>핑크 강아지 산책줄</p>
+        <strong>12,900원</strong>
+        <a href="productDetail.html?id=16" class="detail-btn">상세보기</a>
+    </div>
+
+    <!-- 7 -->
+    <div class="shop-card" data-category="hygiene">
+        <img src="../img/dog7.png" class="shop-img" alt="강아지 식기">
+        <p>강아지 세라믹 식기</p>
+        <strong>8,900원</strong>
+        <a href="productDetail.html?id=17" class="detail-btn">상세보기</a>
+    </div>
+
+    <!-- 8 -->
+    <div class="shop-card" data-category="hygiene">
+        <img src="../img/dog8.png" class="shop-img" alt="배변패드">
+        <p>강아지 배변패드</p>
+        <strong>11,900원</strong>
+        <a href="productDetail.html?id=18" class="detail-btn">상세보기</a>
+    </div>
+
+    <!-- 9 -->
+    <div class="shop-card" data-category="clothes">
+        <img src="../img/dog9.png" class="shop-img" alt="강아지 의류">
+        <p>귀여운 강아지 의류</p>
+        <strong>17,900원</strong>
+        <a href="productDetail.html?id=19" class="detail-btn">상세보기</a>
+    </div>
+
+    <!-- 10 -->
+    <div class="shop-card" data-category="hygiene">
+        <img src="../img/dog10.png" class="shop-img" alt="강아지 브러시">
+        <p>강아지 미용 브러시</p>
+        <strong>7,900원</strong>
+        <a href="productDetail.html?id=20" class="detail-btn">상세보기</a>
+    </div>
+
+</div>
+
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-logo">🐾 Petory</div>
+        <p>반려동물과 함께하는 행복한 일상</p>
+
+        <div class="sns">
+            <a href="#">Instagram</a>
+            <a href="#">KakaoTalk</a>
+            <a href="#">YouTube</a>
+        </div>
+
+        <p class="copyright">
+            Copyright © 2026 Petory. All Rights Reserved.
+        </p>
+    </footer>
+
+</div>
+
+<script src="../js/script.js"></script>
+
+<script>
+function filterProducts(category, button) {
+    const products = document.querySelectorAll(".shop-card");
+    const links = document.querySelectorAll(".side-link");
+
+    products.forEach(product => {
+        if (category === "all" ||
+            product.dataset.category === category) {
+            product.style.display = "";
+        } else {
+            product.style.display = "none";
+        }
+    });
+
+    links.forEach(link => link.classList.remove("active"));
+    button.classList.add("active");
+
+    const names = {
+        all: "전체 상품",
+        food: "사료",
+        snack: "간식",
+        toy: "장난감",
+        hygiene: "위생용품",
+        clothes: "의류/액세서리"
+    };
+
+    document.querySelector(".product-heading h2").textContent =
+        names[category];
+}
+</script>
+
+</body>
+</html>
+

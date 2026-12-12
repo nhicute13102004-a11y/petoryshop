@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petory | 상품 상세</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" class="logo">🐾 Petory</a>
+
+        <div class="search-box">
+            <input type="text" placeholder="상품을 검색하세요">
+            <button>⌕</button>
+        </div>
+
+        <div class="header-icons">
+            <a href="login.html">로그인</a>
+            <a href="cart.html">🛒 장바구니</a>
+        </div>
+    </header>
+
+    <!-- PET SELECT -->
+    <section class="pet-select">
+        <button class="pet-btn active" onclick="selectPet(this)">강아지</button>
+        <button class="pet-btn" onclick="selectPet(this)">고양이</button>
+    </section>
+
+    <!-- PRODUCT DETAIL -->
+    <section class="detail-container">
+
+        <!-- PRODUCT IMAGE -->
+        <div class="detail-image-area">
+            <div class="main-product-image">
+                <img id="productImage" src="" alt="상품 이미지">
+            </div>
+        </div>
+
+        <!-- PRODUCT INFO -->
+        <div class="detail-info">
+
+            <p id="productCategory" class="product-category"></p>
+
+            <h2 id="productName">상품명</h2>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐ <span>리뷰 (0)</span>
+            </div>
+
+            <div class="price-area">
+                <div class="price-line">
+                    <strong id="productPrice">0원</strong>
+                </div>
+            </div>
+
+            <p class="detail-description" id="productDescription">
+                상품 설명
+            </p>
+
+            <div class="quantity-area">
+                <p>수량</p>
+
+                <div class="quantity-control">
+                    <button onclick="changeQuantity(-1)">−</button>
+                    <span id="quantity">1</span>
+                    <button onclick="changeQuantity(1)">＋</button>
+                </div>
+            </div>
+
+<div class="detail-buttons">
+    <button class="cart-btn" onclick="addToCart(
+        product.name,
+        product.price,
+        product.image
+    )">
+        🛒 장바구니 담기
+    </button>
+
+    <button class="buy-btn" onclick="buyNow()">
+        바로 구매하기
+    </button>
+</div>
+
+        </div>
+    </section>
+
+    <!-- PRODUCT TABS -->
+  
+
+<div class="product-tabs">
+
+    <div class="tab-menu">
+        <button class="tab-btn active"
+                onclick="showTab('info', this)">
+            상품정보
+        </button>
+
+        <button class="tab-btn"
+                onclick="showTab('detail', this)">
+            상세설명
+        </button>
+
+        <button class="tab-btn"
+                onclick="showTab('review', this)">
+            리뷰 (0)
+        </button>
+    </div>
+
+    <div class="tab-content">
+
+        <div id="info" class="tab-panel active">
+            <h3>상품정보</h3>
+            <p>상품명, 가격, 카테고리 및 배송 정보</p>
+        </div>
+
+        <div id="detail" class="tab-panel">
+            <h3>상세설명</h3>
+            <p>상품의 자세한 설명과 이미지를 확인하세요.</p>
+        </div>
+
+        <div id="review" class="tab-panel">
+            <h3>리뷰</h3>
+            <p>아직 등록된 리뷰가 없습니다.</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-logo">🐾 Petory</div>
+        <p>반려동물과 함께하는 행복한 일상</p>
+
+        <div class="sns">
+            <a href="#">Instagram</a>
+            <a href="#">KakaoTalk</a>
+            <a href="#">YouTube</a>
+        </div>
+
+        <p class="copyright">
+            Copyright © 2026 Petory. All Rights Reserved.
+        </p>
+    </footer>
+
+</div>
+
+<script src="../js/script.js"></script>
+
+<script>
+// 상품 정보
+
+const products = {
+    // 메인 페이지 상품 1~10
+    1: {
+        name: "프리미엄 반려동물 사료",
+        price: 24900,
+        category: "추천 상품",
+        image: "../img/main1.png",
+        description: "반려동물을 위한 추천 상품입니다."
+    },
+    2: {
+        name: "건강한 강아지 간식",
+        price: 6900,
+        category: "추천 상품",
+        image: "../img/main2.png",
+        description: "반려동물을 위한 추천 상품입니다."
+    },
+    3: {
+        name: "귀여운 캐릭터 장난감",
+        price: 9900,
+        category: "추천 상품",
+        image: "../img/main3.png",
+        description: "반려동물을 위한 추천 상품입니다."
+    },
+    4: {
+        name: "반려동물 위생용품",
+        price: 15900,
+        category: "추천 상품",
+        image: "../img/main4.png",
+        description: "반려동물을 위한 추천 상품입니다."
+    },
+    5: {
+        name: "데일리 반려동물 의류",
+        price: 19900,
+        category: "추천 상품",
+        image: "../img/main5.png",
+        description: "반려동물을 위한 추천 상품입니다."
+    },
+    6: {
+        name: "발바닥 모양 식기",
+        price: 12900,
+        category: "신상품",
+        image: "../img/main6.png",
+        description: "반려동물을 위한 새로운 상품입니다."
+    },
+    7: {
+        name: "귀여운 반려동물 리본",
+        price: 8900,
+        category: "신상품",
+        image: "../img/main7.png",
+        description: "반려동물을 위한 새로운 상품입니다."
+    },
+    8: {
+        name: "포근한 쿠션 장난감",
+        price: 11900,
+        category: "신상품",
+        image: "../img/main8.png",
+        description: "반려동물을 위한 새로운 상품입니다."
+    },
+    9: {
+        name: "편안한 반려동물 침대	",
+        price: 12900,
+        category: "신상품",
+        image: "../img/main9.png",
+        description: "반려동물을 위한 새로운 상품입니다."
+    },
+    10: {
+        name: "반려동물 외출 가방",
+        price: 17900,
+        category: "신상품",
+        image: "../img/main10.png",
+        description: "반려동물을 위한 새로운 상품입니다."
+    },
+
+    // 상품 목록 페이지 상품 11~20
+    11: {
+        name: "프리미엄 강아지 사료",
+        price: 24900,
+        category: "사료",
+        image: "../img/dog1.png",
+        description: "강아지의 건강한 식습관을 위한 프리미엄 사료입니다."
+    },
+    12: {
+        name: "닭고기 강아지 간식",
+        price: 6900,
+        category: "간식",
+        image: "../img/dog2.png",
+        description: "맛있는 닭고기로 만든 강아지 전용 간식입니다."
+    },
+    13: {
+        name: "귀여운 강아지 장난감",
+        price: 9900,
+        category: "장난감",
+        image: "../img/dog3.png",
+        description: "강아지가 즐겁게 놀 수 있는 귀여운 장난감입니다."
+    },
+    14: {
+        name: "베이지 강아지 하네스",
+        price: 15900,
+        category: "의류/액세서리",
+        image: "../img/dog4.png",
+        description: "산책할 때 편안하게 착용할 수 있는 베이지 하네스입니다."
+    },
+    15: {
+        name: "포근한 강아지 방석",
+        price: 19900,
+        category: "생활용품",
+        image: "../img/dog5.png",
+        description: "강아지가 편안하게 쉴 수 있는 부드러운 방석입니다."
+    },
+    16: {
+        name: "핑크 강아지 산책줄",
+        price: 12900,
+        category: "의류/액세서리",
+        image: "../img/dog6.png",
+        description: "산책 시간을 즐겁게 만들어 주는 핑크 산책줄입니다."
+    },
+    17: {
+        name: "강아지 세라믹 식기",
+        price: 8900,
+        category: "생활용품",
+        image: "../img/dog7.png",
+        description: "깔끔하고 실용적인 디자인의 강아지 전용 식기입니다."
+    },
+    18: {
+        name: "강아지 배변패드",
+        price: 11900,
+        category: "위생용품",
+        image: "../img/dog8.png",
+        description: "집에서도 편리하게 사용할 수 있는 강아지 배변패드입니다."
+    },
+    19: {
+        name: "귀여운 강아지 의류",
+        price: 17900,
+        category: "의류/액세서리",
+        image: "../img/dog9.png",
+        description: "강아지를 더욱 사랑스럽게 만들어 주는 귀여운 의류입니다."
+    },
+    20: {
+        name: "강아지 미용 브러시",
+        price: 7900,
+        category: "위생용품",
+        image: "../img/dog10.png",
+        description: "강아지의 털을 부드럽게 관리할 수 있는 미용 브러시입니다."
+    }
+};
+
+
+// URL에서 상품 ID 가져오기
+const params = new URLSearchParams(window.location.search);
+const productId = params.get("id");
+const product = products[productId];
+
+let quantity = 1;
+
+// 상품 정보 표시
+if (product) {
+    document.getElementById("productName").textContent = product.name;
+    document.getElementById("productPrice").textContent =
+        product.price.toLocaleString("ko-KR") + "원";
+
+    document.getElementById("productCategory").textContent = product.category;
+    document.getElementById("productDescription").textContent =
+        product.description;
+
+    document.getElementById("productImage").src = product.image;
+
+    document.title = "Petory | " + product.name;
+} else {
+    document.getElementById("productName").textContent =
+        "상품을 찾을 수 없습니다.";
+    document.getElementById("productDescription").textContent =
+        "상품 목록으로 돌아가 다시 선택해 주세요.";
+}
+
+// 탭 내용 표시
+if (product) {
+
+    // 상품정보
+    document.getElementById("info").innerHTML = `
+        <h3>상품 기본 정보</h3>
+        <table class="info-table">
+            <tr>
+                <th>상품명</th>
+                <td>${product.name}</td>
+            </tr>
+            <tr>
+                <th>카테고리</th>
+                <td>${product.category}</td>
+            </tr>
+            <tr>
+                <th>판매가격</th>
+                <td>${product.price.toLocaleString("ko-KR")}원</td>
+            </tr>
+            <tr>
+                <th>배송</th>
+                <td>일반 배송</td>
+            </tr>
+        </table>
+    `;
+
+    // 상세설명
+    document.getElementById("detail").innerHTML = `
+        <h3>상품 상세 설명</h3>
+        <p>${product.description}</p>
+        <img src="${product.image}"
+             alt="${product.name}"
+             style="max-width:300px; width:100%; margin-top:20px;">
+    `;
+
+    // 리뷰
+    document.getElementById("review").innerHTML = `
+        <h3>상품 리뷰</h3>
+        <div style="font-size:25px; color:#f5b942;">★★★★★</div>
+        <p>아직 등록된 리뷰가 없습니다.</p>
+    `;
+}
+
+
+// 수량 변경
+function changeQuantity(value) {
+    quantity += value;
+
+    if (quantity < 1) {
+        quantity = 1;
+    }
+
+    document.getElementById("quantity").textContent = quantity;
+}
+
+// 장바구니 담기
+function addToCart() {
+    if (!product) return;
+
+    let cart = JSON.parse(localStorage.getItem("petoryCart")) || [];
+
+    const existing = cart.find(item => item.id === productId);
+
+    if (existing) {
+        existing.quantity += quantity;
+    } else {
+        cart.push({
+            id: productId,
+            name: product.name,
+            price: product.price,
+            image: product.image,
+            quantity: quantity
+        });
+    }
+
+    localStorage.setItem("petoryCart", JSON.stringify(cart));
+
+    alert("장바구니에 상품을 담았습니다.");
+}
+
+// 바로 구매하기
+function buyNow() {
+    if (!product) return;
+
+    alert(
+        product.name + "\n" +
+        "수량: " + quantity + "개\n" +
+        "총 금액: " +
+        (product.price * quantity).toLocaleString("ko-KR") + "원"
+    );
+}
+
+
+
+// 탭 변경
+function showTab(tab, button) {
+
+    // 모든 탭 숨기기
+    document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.remove("active");
+    });
+
+    // 모든 버튼 비활성화
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    // 선택한 탭 활성화
+    document.getElementById(tab).classList.add("active");
+    button.classList.add("active");
+}
+
+</script>
+
+</body>
+</html>

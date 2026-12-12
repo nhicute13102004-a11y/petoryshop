@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petory | 로그인</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Noto Sans KR', sans-serif;
+            background: #eef6fb;
+            color: #36536d;
+        }
+
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 45px 40px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(70, 110, 140, 0.10);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #527f9e;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #91a9bb;
+            margin-bottom: 35px;
+            font-size: 14px;
+        }
+
+        .login-box h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 23px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 14px;
+            border: 1px solid #dce9f1;
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .login-box input:focus {
+            border-color: #86b9d8;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: #8bbbd8;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: #669fc3;
+        }
+
+        .login-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 22px;
+            font-size: 13px;
+        }
+
+        .login-links a {
+            color: #7896aa;
+            text-decoration: none;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            color: #8ba6b8;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        @media(max-width: 480px) {
+            .login-box {
+                padding: 35px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-box">
+
+        <div class="logo">🐾 Petory</div>
+
+        <p class="subtitle">
+            반려동물과 함께하는 행복한 쇼핑
+        </p>
+
+        <h2>로그인</h2>
+
+        <form id="loginForm">
+
+            <input type="email"
+                   id="email"
+                   placeholder="이메일을 입력하세요"
+                   required>
+
+            <input type="password"
+                   id="password"
+                   placeholder="비밀번호를 입력하세요"
+                   required>
+
+            <button type="submit" class="login-btn">
+                로그인
+                <p>
+    아직 회원이 아니신가요?
+    <a href="signup.html">회원가입</a>
+</p>
+            </button>
+
+        </form>
+
+        <div class="login-links">
+            <a href="#">아이디 찾기</a>
+            <a href="#">비밀번호 찾기</a>
+            <a href="signup.html">회원가입</a>
+        </div>
+
+        <a href="index.html" class="back-home">
+            ← 메인 페이지로 돌아가기
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        const savedUser = JSON.parse(localStorage.getItem("petoryUser"));
+
+        if (!savedUser) {
+            alert("먼저 회원가입을 해주세요.");
+            return;
+        }
+
+        if (email === savedUser.email && password === savedUser.password) {
+            localStorage.setItem("petoryLoggedIn", "true");
+            alert("로그인되었습니다!");
+            location.href = "index.html";
+        } else {
+            alert("이메일 또는 비밀번호를 확인해주세요.");
+        }
+    });
+</script>
+<script>
+document.querySelector("form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const id = document.querySelector('input[type="text"]').value;
+    const password = document.querySelector('input[type="password"]').value;
+
+    const user = JSON.parse(localStorage.getItem("petoryUser"));
+
+    if (user && user.id === id && user.password === password) {
+        alert("로그인 성공!");
+        localStorage.setItem("isLoggedIn", "true");
+        location.href = "index.html";
+    } else {
+        alert("아이디 또는 비밀번호가 올바르지 않습니다.");
+    }
+});
+</script>
+</body>
+</html>

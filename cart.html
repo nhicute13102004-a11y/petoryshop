@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petory | 장바구니</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f3f8fc;
+            color: #36536d;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        .cart-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .cart-title {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .cart-subtitle {
+            color: #91a9bb;
+            margin-bottom: 30px;
+        }
+
+        .cart-box {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(70,110,140,0.06);
+        }
+
+        .cart-header {
+            display: grid;
+            grid-template-columns: 1fr 120px 130px 80px;
+            padding: 15px 0;
+            border-bottom: 1px solid #e4edf3;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 1fr 120px 130px 80px;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #edf2f6;
+            text-align: center;
+            gap: 10px;
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            text-align: left;
+        }
+
+        .product-info img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: #edf5fa;
+        }
+
+        .product-name {
+            font-weight: bold;
+        }
+
+        .quantity {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity button {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: #e5f1f8;
+            color: #527f9e;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            border: none;
+            background: none;
+            color: #9aabb8;
+            cursor: pointer;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 30px;
+            padding: 30px 10px;
+            font-size: 18px;
+        }
+
+        .total-price {
+            font-size: 25px;
+            font-weight: bold;
+            color: #568bb0;
+        }
+
+        .cart-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .cart-buttons a,
+        .order-btn {
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .continue-btn {
+            background: white;
+            border: 1px solid #cbdde9;
+            color: #527f9e;
+        }
+
+        .order-btn {
+            background: #80b3d2;
+            color: white;
+            border: none;
+            font-weight: bold;
+        }
+
+        .order-btn:hover {
+            background: #6298bb;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 70px 20px;
+            color: #91a9bb;
+        }
+
+        .empty-cart .icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        @media(max-width: 650px) {
+            .cart-header {
+                display: none;
+            }
+
+            .cart-item {
+                grid-template-columns: 1fr 75px;
+            }
+
+            .product-info img {
+                width: 65px;
+                height: 65px;
+            }
+
+            .cart-item > div:nth-child(2) {
+                grid-column: 1;
+            }
+
+            .cart-total {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="cart-container">
+
+    <h1 class="cart-title">장바구니</h1>
+
+    <p class="cart-subtitle">
+        마음에 드는 상품을 모아보세요 🐾
+    </p>
+
+    <div class="cart-box">
+
+        <div class="cart-header">
+            <span>상품 정보</span>
+            <span>수량</span>
+            <span>상품 금액</span>
+            <span>삭제</span>
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-total">
+            <span>총 결제 금액</span>
+            <span class="total-price" id="totalPrice">0원</span>
+        </div>
+
+        <div class="cart-buttons">
+            <a href="index.html" class="continue-btn">
+                쇼핑 계속하기
+            </a>
+
+            <button class="order-btn" onclick="orderProducts()">
+                주문하기
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem("petoryCart")) || [];
+
+    function saveCart() {
+        localStorage.setItem("petoryCart", JSON.stringify(cart));
+    }
+
+    function renderCart() {
+        const container = document.getElementById("cartItems");
+        const totalElement = document.getElementById("totalPrice");
+
+        container.innerHTML = "";
+        let total = 0;
+
+        if (cart.length === 0) {
+            container.innerHTML = `
+                <div class="empty-cart">
+                    <div class="icon">🛒</div>
+                    <h3>장바구니가 비어 있습니다.</h3>
+                    <p>마음에 드는 상품을 담아보세요!</p>
+                </div>
+            `;
+
+            totalElement.innerText = "0원";
+            return;
+        }
+
+        cart.forEach((item, index) => {
+            const price = Number(item.price);
+            const quantity = Number(item.quantity) || 1;
+            const subtotal = price * quantity;
+
+            total += subtotal;
+
+            container.innerHTML += `
+                <div class="cart-item">
+
+                    <div class="product-info">
+                        <img src="${item.image}" alt="상품 이미지"
+                             onerror="this.style.visibility='hidden'">
+
+                        <div>
+                            <div class="product-name">${item.name}</div>
+                            <div>${price.toLocaleString("ko-KR")}원</div>
+                        </div>
+                    </div>
+
+                    <div class="quantity">
+                        <button onclick="changeQuantity(${index}, -1)">-</button>
+                        <span>${quantity}</span>
+                        <button onclick="changeQuantity(${index}, 1)">+</button>
+                    </div>
+
+                    <div>
+                        ${subtotal.toLocaleString("ko-KR")}원
+                    </div>
+
+                    <div>
+                        <button class="delete-btn"
+                                onclick="removeItem(${index})">
+                            삭제
+                        </button>
+                    </div>
+
+                </div>
+            `;
+        });
+
+        totalElement.innerText = total.toLocaleString("ko-KR") + "원";
+    }
+
+    function changeQuantity(index, amount) {
+        cart[index].quantity += amount;
+
+        if (cart[index].quantity <= 0) {
+            cart[index].quantity = 1;
+        }
+
+        saveCart();
+        renderCart();
+    }
+
+    function removeItem(index) {
+        if (confirm("상품을 삭제하시겠습니까?")) {
+            cart.splice(index, 1);
+            saveCart();
+            renderCart();
+        }
+    }
+
+    function orderProducts() {
+        if (cart.length === 0) {
+            alert("장바구니가 비어 있습니다.");
+            return;
+        }
+
+        alert("주문 기능은 준비 중입니다!");
+    }
+
+    renderCart();
+</script>
+
+</body>
+</html>

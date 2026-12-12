@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petory | 반려동물 쇼핑몰</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">🐾 <span>Petory</span></div>
+
+       <div class="search-box">
+    <input type="text" id="searchInput" placeholder="상품을 검색하세요">
+    <button onclick="searchProduct()">⌕</button>
+</div>
+        <div class="header-icons">
+    <a href="login.html"> <span>로그인</span></a>
+    <a href="cart.html">🛒 <span>장바구니</span></a>
+</div>
+    </header>
+
+    <!-- PET SELECT -->
+    <section class="pet-select">
+        <button class="pet-btn active" onclick="selectPet(this)">강아지</button>
+        <button class="pet-btn" onclick="selectPet(this)">고양이</button>
+    </section>
+
+    <!-- CATEGORY -->
+    <nav class="category">
+        <a href="productList.html?category=food">
+            <span>🥣</span>사료
+        </a>
+
+        <a href="productList.html?category=snack">
+            <span>🦴</span>간식
+        </a>
+
+        <a href="productList.html?category=toy">
+            <span>🧸</span>장난감
+        </a>
+
+        <a href="productList.html?category=hygiene">
+            <span>🧴</span>위생용품
+        </a>
+
+        <a href="productList.html?category=clothes">
+            <span>👕</span>의류/액세서리
+        </a>
+    </nav>
+
+    <!-- BANNER -->
+    
+    <!-- BANNER SLIDER -->
+    <section class="banner">
+
+        <div class="banner-slider">
+
+            <div class="banner-track" id="bannerTrack">
+                <div class="banner-slide">
+                    <img src="../img/p1.png" alt="Petory 이벤트 포스터 1">
+                </div>
+
+                <div class="banner-slide">
+                    <img src="../img/p2.png" alt="Petory 이벤트 포스터 2">
+                </div>
+
+                <div class="banner-slide">
+                    <img src="../img/p3.png" alt="Petory 이벤트 포스터 3">
+                </div>
+            </div>
+
+        </div>
+
+        <button class="arrow left" onclick="changeBanner(-1)">‹</button>
+        <button class="arrow right" onclick="changeBanner(1)">›</button>
+
+        <div class="dots">
+            <span class="dot active" onclick="showBanner(0)"></span>
+            <span class="dot" onclick="showBanner(1)"></span>
+            <span class="dot" onclick="showBanner(2)"></span>
+        </div>
+
+    </section>
+
+
+    <!-- POPULAR PRODUCTS -->
+    <section class="product-section">
+
+        <div class="section-title">
+            <h2>인기 상품</h2>
+            <a href="productList.html">더보기 ❯</a>
+        </div>
+
+        <div class="product-grid">
+
+            <div class="product-card"
+                 onclick="location.href='productDetail.html?id=1'">
+                <img src="../img/main1.png" class="product-img" alt="인기 상품 1">
+                <p class="product-name">프리미엄 반려동물 사료</p>
+                <strong>12,000원</strong>
+            </div>
+
+            <div class="product-card"
+                 onclick="location.href='productDetail.html?id=2'">
+                <img src="../img/main2.png" class="product-img" alt="인기 상품 2">
+                <p class="product-name">건강한 강아지 간식</p>
+                <strong>12,000원</strong>
+            </div>
+
+            <div class="product-card"
+                 onclick="location.href='productDetail.html?id=3'">
+                <img src="../img/main3.png" class="product-img" alt="인기 상품 3">
+                <p class="product-name">귀여운 캐릭터 장난감</p>
+                <strong>12,000원</strong>
+            </div>
+
+            <div class="product-card"
+                 onclick="location.href='productDetail.html?id=4'">
+                <img src="../img/main4.png" class="product-img" alt="인기 상품 4">
+                <p class="product-name">반려동물 위생용품</p>
+                <strong>12,000원</strong>
+            </div>
+
+            <div class="product-card"
+                 onclick="location.href='productDetail.html?id=5'">
+                <img src="../img/main5.png" class="product-img" alt="인기 상품 5">
+                <p class="product-name">데일리 반려동물 의류</p>
+                <strong>12,000원</strong>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- NEW PRODUCTS -->
+    <section class="product-section">
+
+        <div class="section-title">
+            <h2>신상품</h2>
+            <a href="productList.html">더보기 ❯</a>
+        </div>
+
+        <div class="product-grid">
+
+            <div class="product-card"
+                 onclick="location.href='productDetail.html?id=6'">
+                <img src="../img/main6.png" class="product-img" alt="신상품 1">
+                <p class="product-name">발바닥 모양 식기</p>
+                <strong>15,000원</strong>
+            </div>
+
+            <div class="product-card"
+                 onclick="location.href='productDetail.html?id=7'">
+                <img src="../img/main7.png" class="product-img" alt="신상품 2">
+                <p class="product-name">귀여운 반려동물 리본</p>
+                <strong>9,000원</strong>
+            </div>
+
+            <div class="product-card"
+                 onclick="location.href='productDetail.html?id=8'">
+                <img src="../img/main8.png" class="product-img" alt="신상품 3">
+                <p class="product-name">포근한 쿠션 장난감</p>
+                <strong>18,000원</strong>
+            </div>
+
+            <div class="product-card"
+                 onclick="location.href='productDetail.html?id=9'">
+                <img src="../img/main9.png" class="product-img" alt="신상품 4">
+                <p class="product-name">편안한 반려동물 침대</p>
+                <strong>25,000원</strong>
+            </div>
+
+            <div class="product-card"
+                 onclick="location.href='productDetail.html?id=10'">
+                <img src="../img/main10.png" class="product-img" alt="신상품 5">
+                <p class="product-name">반려동물 외출 가방</p>
+                <strong>22,000원</strong>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-logo">🐾 Petory</div>
+        <p>반려동물과 함께하는 행복한 일상</p>
+
+        <div class="sns">
+            <a href="#">📷 Instagram</a>
+            <a href="#">💬 KakaoTalk</a>
+            <a href="#">▶ YouTube</a>
+        </div>
+
+        <p class="copyright">
+            Copyright © 2026 Petory. All Rights Reserved.
+        </p>
+    </footer>
+
+</div>
+
+<script src="../js/script.js"></script>
+<script>
+function searchProduct() {
+    const keyword = document.getElementById("searchInput").value
+        .trim().toLowerCase();
+
+    if (keyword === "") {
+        alert("검색어를 입력해주세요.");
+        return;
+    }
+
+    localStorage.setItem("searchKeyword", keyword);
+
+    window.location.href = "productList.html";
+}
+
+document.getElementById("searchInput").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        searchProduct();
+    }
+});
+</script>
+</body>
+</html>
